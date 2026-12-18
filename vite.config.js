@@ -5,7 +5,8 @@ import tailwindcss from "@tailwindcss/vite";
 import { visualizer } from "rollup-plugin-visualizer";
 
 // vite build --watch, as used by `make watch`
-const watching = process.argv.includes("--watch") || process.argv.includes("-w");
+const watching =
+  process.argv.includes("--watch") || process.argv.includes("-w");
 
 export default defineConfig({
   plugins: [
@@ -30,8 +31,12 @@ export default defineConfig({
     },
   },
   build: {
+    // enable source maps for a better debugging experience
+    sourcemap: true,
     // belt and braces: never let build output retrigger a watching build
-    watch: watching ? { exclude: ["tmp/**", "dists/**", "node_modules/**"] } : null,
+    watch: watching
+      ? { exclude: ["tmp/**", "dists/**", "node_modules/**"] }
+      : null,
     assetsInlineLimit: (filePath, content) => {
       // these paths should never be inlined into bundle as are rarely used and edition-specific
       if (filePath.includes("/gigSeriesCustom/")) {
