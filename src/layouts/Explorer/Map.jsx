@@ -37,35 +37,37 @@ const VenueMarkers = () => {
   const customIcon = (venue) => {
     const { savedMapPin, defaultMapPin } = mapPinThemeForVenue(venue);
     const iconUrl = venue.hasSavedGigs ? savedMapPin : defaultMapPin;
-    const className = venue.showAsActive > 0 ? "" : "grayscale opacity-60";
     return new Icon({
       iconUrl,
-      className,
       iconSize: [45, 45],
     });
   };
   return (
     <>
-      {venues.map((venue, index) => {
-        const latitude = parseFloat(venue.latitude);
-        const longitude = parseFloat(venue.longitude);
+      {venues
+        // venues the current filters rule out are hidden rather than dimmed:
+        // grey pins were hard to see on the dark tiles and read as clickable
+        .filter((venue) => venue.showAsActive)
+        .map((venue) => {
+          const latitude = parseFloat(venue.latitude);
+          const longitude = parseFloat(venue.longitude);
 
-        if (!isNaN(latitude) && !isNaN(longitude)) {
-          const position = [latitude, longitude];
+          if (!isNaN(latitude) && !isNaN(longitude)) {
+            const position = [latitude, longitude];
 
-          return (
-            <Marker
-              key={index}
-              position={position}
-              icon={customIcon(venue)}
-              eventHandlers={{ click: () => handleMarkerClick(venue) }}
-            >
-              <Tooltip>{venue.name}</Tooltip>
-            </Marker>
-          );
-        }
-        return null;
-      })}
+            return (
+              <Marker
+                key={venue.id}
+                position={position}
+                icon={customIcon(venue)}
+                eventHandlers={{ click: () => handleMarkerClick(venue) }}
+              >
+                <Tooltip>{venue.name}</Tooltip>
+              </Marker>
+            );
+          }
+          return null;
+        })}
     </>
   );
 };
