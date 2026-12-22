@@ -48,6 +48,8 @@ const BASE_CONFIG = {
   gaProject: "G-8TKSCK99CN",
   defaultLocation: "anywhere",
   allowSelectLocation: false,
+  // the page that embeds the explorer supplies these in window.APP_CONFIG
+  allLocations: [],
   themes: {
     default: {
       defaultMapPin: "mapPins/default-pin.png",

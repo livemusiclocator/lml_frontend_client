@@ -20,7 +20,14 @@
                 rootPath: "/",
                 defaultLocation: "anywhere",
                 allowSelectLocation: true,
-                disableAnalytics: true
+                disableAnalytics: true,
+                // rails supplies these on the real site; a few here so the standalone page has some
+                allLocations: [
+                  { id: "anywhere", caption: "Anywhere", mapCenter: [-37.40725549559874, 143.90167236328128], zoom: 9, selectable: true },
+                  { id: "melbourne", caption: "Melbourne", mapCenter: [-37.80198943476701, 144.9594068527222], zoom: 14, selectable: true },
+                  { id: "castlemaine", caption: "Castlemaine", mapCenter: [-37.063670785361964, 144.21660007885495], zoom: 15, selectable: true },
+                  { id: "geelong", caption: "Geelong", mapCenter: [-38.16272938784327, 144.3539325977462], zoom: 12, selectable: true },
+                ]
             };
         </script>
   </head>
