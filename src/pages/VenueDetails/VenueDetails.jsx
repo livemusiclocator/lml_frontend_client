@@ -6,7 +6,6 @@ import {
   GlobeAltIcon,
 } from "@heroicons/react/24/outline";
 import { useVenue } from "@/hooks/api";
-import { useFilteredGigListPath } from "@/searchParams";
 import DateTimeDisplay from "@/components/DateTimeDisplay";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import BackLink from "@/layouts/Explorer/BackLink";
@@ -124,7 +123,6 @@ const VenueError = ({ error }) => (
 
 const VenueDetails = () => {
   const { data: venue, isLoading, error } = useVenue();
-  const gigListPath = useFilteredGigListPath();
 
   return (
     <article className="min-h-full">
@@ -174,18 +172,6 @@ const VenueDetails = () => {
             <DirectionsCallToAction venue={venue} />
 
             <UpcomingGigs gigs={venue.upcomingGigs} />
-
-            <div className="px-4">
-              <Link
-                to={gigListPath({ venueIds: [venue.id] })}
-                className="flex items-center justify-between gap-3 rounded-xl border border-night-line bg-night-raised p-3.5"
-              >
-                <span className="truncate text-meta font-semibold">
-                  All gigs at {venue.name} on the map
-                </span>
-                <ChevronRightIcon className="size-4 shrink-0 text-ink-dim" />
-              </Link>
-            </div>
           </>
         )}
       </div>
