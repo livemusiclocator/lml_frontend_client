@@ -5,13 +5,11 @@ import {
   ChevronRightIcon,
 } from "@heroicons/react/24/outline";
 import DateTimeDisplay from "@/components/DateTimeDisplay";
-import { useFilteredGigListPath } from "@/searchParams";
 import SectionHeading from "@/components/SectionHeading";
 
 // The api renders the act's gigs in date order and only the ones still to come,
 // so there is no sorting or filtering to do here.
 const UpcomingGig = ({ gig }) => {
-  const gigListPath = useFilteredGigListPath();
   return (
     <li
       className="flex flex-col gap-1 border-b border-night-line p-3.5 last:border-b-0"
@@ -57,9 +55,7 @@ const UpcomingGig = ({ gig }) => {
           <MapPinIcon className="mt-px size-4 shrink-0" />
           <div>
             <p className="font-semibold text-ink">
-              <Link to={gigListPath({ venueIds: [gig.venue.id] })}>
-                {gig.venue.name}
-              </Link>
+              <Link to={`/venues/${gig.venue.id}`}>{gig.venue.name}</Link>
             </p>
             <p aria-label="Venue address">{gig.venue.address}</p>
           </div>

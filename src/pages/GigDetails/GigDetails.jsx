@@ -143,9 +143,7 @@ const GigDetails = () => {
               {venue && (
                 <Row icon={MapPinIcon}>
                   <p className="text-meta font-semibold">
-                    <Link to={gigListPath({ venueIds: venue.id })}>
-                      {venue.name}
-                    </Link>
+                    <Link to={`/venues/${venue.id}`}>{venue.name}</Link>
                   </p>
                   <p className="text-mini text-ink-muted">
                     {venue.address}
@@ -245,7 +243,7 @@ const GigDetails = () => {
             {venue && (
               <div className="px-4">
                 <Link
-                  to={gigListPath({ venueIds: venue.id })}
+                  to={`/venues/${venue.id}`}
                   className="flex items-center justify-between gap-3 rounded-xl border border-night-line bg-night-raised p-3.5"
                 >
                   <span className="truncate text-meta font-semibold">

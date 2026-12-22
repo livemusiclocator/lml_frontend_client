@@ -46,8 +46,8 @@ const router = createBrowserRouter(
                 datasourceKey: "singleAct",
               },
             },
-            // nothing links here yet - venue links still go to the gig list
-            // filtered to the venue. Rails serves this url too, see
+            // where a gig or act page's venue links go; a map pin still
+            // filters the gig list instead. Rails serves this url too, see
             // Web::VenuesController
             {
               path: "venues/:id",
