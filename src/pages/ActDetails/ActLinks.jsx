@@ -1,5 +1,5 @@
 import { ArrowTopRightOnSquareIcon as ExternalLinkIcon } from "@heroicons/react/24/outline";
-import SectionHeading from "./SectionHeading";
+import SectionHeading from "@/components/SectionHeading";
 
 // Everywhere else this act lives on the internet. The api only renders the
 // fields it actually holds, so the order here is the order they appear in, and

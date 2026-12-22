@@ -158,6 +158,33 @@ export const actFromApiResponse = (act) => {
   };
 };
 
+// A venue as /venues/:id returns it: the venue's own fields, plus its upcoming
+// gigs with their lineups. The map shows just this venue, as it shows just the
+// gig's venue behind a gig page.
+export const venueFromApiResponse = (venue) => {
+  if (!venue) {
+    return null;
+  }
+  const upcomingGigs = venue.upcoming_gigs || [];
+  const mapVenues = [
+    {
+      ...venue,
+      // not selected, so clicking the pin goes to the gig list filtered down to
+      // this venue rather than clearing a filter that is not there
+      selected: false,
+      selectedGigCount: upcomingGigs.length,
+      showAsActive: true,
+    },
+  ];
+
+  return {
+    ...venue,
+    upcomingGigs,
+    mapSettings: createMapSettings(venue.latitude, venue.longitude),
+    mapVenues,
+  };
+};
+
 const createLocationData = (locationId) => {
   const { allowSelectLocation, allLocations } = getConfig();
 

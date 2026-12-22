@@ -7,12 +7,14 @@ import {
   applyFilters,
   gigFromApiResponse,
   actFromApiResponse,
+  venueFromApiResponse,
   toFilterSummary,
 } from "../model";
 import { compact } from "lodash-es";
 
 const GIGS_ENDPOINT = getConfig().gigsEndpoint;
 const ACTS_ENDPOINT = getConfig().actsEndpoint;
+const VENUES_ENDPOINT = getConfig().venuesEndpoint;
 
 const loadData = async (url) => {
   const response = await fetch(url);
@@ -49,6 +51,15 @@ const buildSingleActEndpoint = (id) => {
 
 const singleActLoader = async ({ id }) => {
   const url = buildSingleActEndpoint(id);
+  return url && (await loadData(url));
+};
+
+const buildSingleVenueEndpoint = (id) => {
+  return id ? `${VENUES_ENDPOINT}/${id}` : null;
+};
+
+const singleVenueLoader = async ({ id }) => {
+  const url = buildSingleVenueEndpoint(id);
   return url && (await loadData(url));
 };
 
@@ -157,6 +168,39 @@ const useSingleActData = () => {
   };
 };
 
+// Single venue specific functions
+const useSingleVenueData = () => {
+  const routeType = useCurrentRouteType();
+  const routeParams = useParams();
+
+  const requestKey =
+    routeType == "singleVenue" ? { venueId: routeParams.id } : null;
+
+  const {
+    data: rawResult,
+    error,
+    isLoading,
+    isValidating,
+  } = useSWR(
+    requestKey,
+    (requestKey) => singleVenueLoader({ id: requestKey.venueId }),
+    {
+      keepPreviousData: true,
+      revalidateOnFocus: false, // as for a single gig - the venue page refetches on mount or refresh
+    },
+  );
+
+  const result = !error ? venueFromApiResponse(rawResult) : null;
+
+  return {
+    data: result,
+    isLoading,
+    isValidating,
+    dataLoaded: !!rawResult,
+    error,
+  };
+};
+
 // Helper function to determine current route type
 const useCurrentRouteType = () => {
   const matches = useMatches();
@@ -174,6 +218,7 @@ const useCurrentDatasource = (expectedType = null) => {
   const gigListResult = useGigListData();
   const singleGigResult = useSingleGigData();
   const singleActResult = useSingleActData();
+  const singleVenueResult = useSingleVenueData();
   if (expectedType && routeType !== expectedType) {
     return {
       data: null,
@@ -190,6 +235,8 @@ const useCurrentDatasource = (expectedType = null) => {
     return singleGigResult;
   } else if (routeType === "singleAct") {
     return singleActResult;
+  } else if (routeType === "singleVenue") {
+    return singleVenueResult;
   }
   // return the first that is available - prioritise single gig results
   return singleGigResult || gigListResult;
@@ -197,6 +244,10 @@ const useCurrentDatasource = (expectedType = null) => {
 
 export const useAct = () => {
   return useCurrentDatasource("singleAct");
+};
+
+export const useVenue = () => {
+  return useCurrentDatasource("singleVenue");
 };
 
 export const useGig = () => {

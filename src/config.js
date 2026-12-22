@@ -45,6 +45,7 @@ const BASE_CONFIG = {
   rootPath: import.meta.env.VITE_LML_ROOT_PATH || "/",
   gigsEndpoint: "https://api.lml.live/gigs",
   actsEndpoint: "https://api.lml.live/acts",
+  venuesEndpoint: "https://api.lml.live/venues",
   gaProject: "G-8TKSCK99CN",
   defaultLocation: "anywhere",
   allowSelectLocation: false,

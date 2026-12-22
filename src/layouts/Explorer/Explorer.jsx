@@ -7,6 +7,10 @@ import Chrome from "./Chrome";
 import BottomSheet from "./BottomSheet";
 import FilterDrawer from "./FilterDrawer";
 
+// pages about one place, where the map is a strip showing that place above the
+// page rather than the whole background
+const HERO_MAP_ROUTES = ["singleGig", "singleVenue"];
+
 const useRouteKind = () => {
   const matches = useMatches();
   return (
@@ -51,7 +55,7 @@ export default function Explorer() {
 
       <div className="stage">
         <div
-          className={`map-pane ${routeKind === "singleGig" ? "is-hero" : "is-full"}`}
+          className={`map-pane ${HERO_MAP_ROUTES.includes(routeKind) ? "is-hero" : "is-full"}`}
         >
           <Map />
         </div>

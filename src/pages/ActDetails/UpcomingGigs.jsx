@@ -6,7 +6,7 @@ import {
 } from "@heroicons/react/24/outline";
 import DateTimeDisplay from "@/components/DateTimeDisplay";
 import { useFilteredGigListPath } from "@/searchParams";
-import SectionHeading from "./SectionHeading";
+import SectionHeading from "@/components/SectionHeading";
 
 // The api renders the act's gigs in date order and only the ones still to come,
 // so there is no sorting or filtering to do here.

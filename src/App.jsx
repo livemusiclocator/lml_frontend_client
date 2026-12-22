@@ -4,6 +4,7 @@ import "./index.css";
 import { createBrowserRouter, RouterProvider } from "react-router";
 import SingleGigDetails from "./pages/GigDetails/GigDetails";
 import ActDetails from "./pages/ActDetails/ActDetails";
+import VenueDetails from "./pages/VenueDetails/VenueDetails";
 import Explorer from "./layouts/Explorer/Explorer";
 import GigList from "./pages/GigList/GigList";
 import getConfig from "./config";
@@ -43,6 +44,17 @@ const router = createBrowserRouter(
               handle: {
                 showBackButton: true,
                 datasourceKey: "singleAct",
+              },
+            },
+            // nothing links here yet - venue links still go to the gig list
+            // filtered to the venue. Rails serves this url too, see
+            // Web::VenuesController
+            {
+              path: "venues/:id",
+              element: <VenueDetails />,
+              handle: {
+                showBackButton: true,
+                datasourceKey: "singleVenue",
               },
             },
           ],
