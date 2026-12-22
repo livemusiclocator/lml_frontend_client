@@ -1,4 +1,5 @@
-import { ArrowTopRightOnSquareIcon as ExternalLinkIcon } from "@heroicons/react/24/solid";
+import { ArrowTopRightOnSquareIcon as ExternalLinkIcon } from "@heroicons/react/24/outline";
+import SectionHeading from "./SectionHeading";
 
 // Everywhere else this act lives on the internet. The api only renders the
 // fields it actually holds, so the order here is the order they appear in, and
@@ -24,19 +25,19 @@ export default function ActLinks({ act }) {
   }
 
   return (
-    <section className="px-4 pt-2" aria-label="Act links">
-      <h2 className="font-semibold text-lg">Find them online</h2>
-      <ul className="flex gap-x-4 gap-y-1 flex-wrap">
+    <section aria-label="Act links">
+      <SectionHeading>Find them online</SectionHeading>
+      <ul className="flex flex-wrap gap-2 px-4">
         {links.map(({ key, label }) => (
           <li key={key}>
             <a
               href={act[key]}
               target="_blank"
               rel="noopener noreferrer"
-              className="external-link"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-night-line px-3 text-mini font-semibold text-ink-muted transition-colors hover:text-ink"
             >
               {label}
-              <ExternalLinkIcon />
+              <ExternalLinkIcon className="size-3.5" />
             </a>
           </li>
         ))}

@@ -1,10 +1,12 @@
 import { Link } from "react-router";
 import { compact } from "lodash-es";
+import { MapPinIcon } from "@heroicons/react/24/outline";
 import { useAct } from "@/hooks/api";
 import getConfig from "@/config";
 import { useFilteredGigListPath } from "@/searchParams";
 import LoadingSpinner from "@/components/LoadingSpinner";
-import Genres from "@/pages/GigDetails/Genres";
+import Chip from "@/components/Chip";
+import BackLink from "@/layouts/Explorer/BackLink";
 import ActLinks from "./ActLinks";
 import UpcomingGigs from "./UpcomingGigs";
 
@@ -16,66 +18,81 @@ const actOrigin = (act) => {
   return compact([location?.caption || act.location, act.country]).join(", ");
 };
 
-const ActHeader = ({ act, className }) => {
+const ActHeader = ({ act }) => {
   const origin = actOrigin(act);
 
   return (
-    <header
-      className={`flex items-start justify-between flex-row ${className || ""} p-4`}
-    >
-      <hgroup className="break-words text-pretty">
-        <h2 className="flex text-4xl font-bold items-center">{act.name}</h2>
-        {origin && <p className="font-semibold">{origin}</p>}
-      </hgroup>
+    <header className="flex flex-col gap-2 p-4">
+      <p className="font-mono text-micro font-medium tracking-[0.12em] text-lmlpink-light uppercase">
+        Act
+      </p>
+      <h1 className="text-title leading-tight font-bold -tracking-[0.02em] break-words text-pretty">
+        {act.name}
+      </h1>
+      {origin && (
+        <p className="flex items-center gap-1.5 text-meta font-medium text-ink-muted">
+          <MapPinIcon className="size-4 shrink-0" />
+          {origin}
+        </p>
+      )}
     </header>
+  );
+};
+
+const ActGenres = ({ genres }) => {
+  const gigListPath = useFilteredGigListPath();
+  return (
+    <div className="flex flex-wrap gap-2 px-4 pb-4">
+      {genres.map(({ id, value, caption }) => (
+        <Link key={id} to={gigListPath({ genreTagIds: [value] })}>
+          <Chip variant="accent">{caption}</Chip>
+        </Link>
+      ))}
+    </div>
   );
 };
 
 const ActError = ({ error }) => {
   const gigListPath = useFilteredGigListPath();
   return (
-    <div className="p-8 m-8 flex flex-col items-center gap-8">
-      <h2 className="text-4xl font-bold">Act not found</h2>
+    <div className="flex flex-col items-center gap-4 p-8 text-center">
+      <h2 className="text-title font-bold">Act not found</h2>
       {error.status == 404 ? (
-        <div>
-          <p>We don&apos;t seem to know about this act.</p>
-          <p>
-            Maybe you could try{" "}
-            <Link to={gigListPath()} className="internal-link">
-              looking for them here
-            </Link>
-            .
-          </p>
-        </div>
+        <p className="text-meta text-ink-muted">
+          We don&apos;t seem to know about this act. Maybe you could try{" "}
+          <Link to={gigListPath()} className="font-semibold text-lmlpink-light">
+            looking for them here
+          </Link>
+          .
+        </p>
       ) : (
-        <p>
-          Act details currently unavailable - please try again later or{" "}
-          <a href="/contact" className="internal-link">
+        <p className="text-meta text-ink-muted">
+          Act details are unavailable right now - please try again later or{" "}
+          <a href="/contact" className="font-semibold text-lmlpink-light">
             contact us
           </a>
+          .
         </p>
       )}
     </div>
   );
 };
 
-export default function ActDetails({ className }) {
+export default function ActDetails() {
   const { data: act, isLoading, error } = useAct();
 
-  if (isLoading || (!act && !error)) {
-    // todo: as for a gig - a skeleton here would stop the page jumping about
-    return <LoadingSpinner />;
-  }
-
   return (
-    <article
-      className={`overflow-scroll min-w-sm max-w-2xl mx-auto ${className || ""} pb-4 h-full`}
-    >
+    <article className="min-h-full bg-night pb-6">
+      <div className="p-3">
+        <BackLink className="bg-night-raised text-ink" />
+      </div>
+
+      {(isLoading || (!act && !error)) && <LoadingSpinner />}
       {error && <ActError error={error} />}
       {act && (
         <>
-          <ActHeader act={act} className="grow shrink-0" />
-          {act.genreTags.length > 0 && <Genres genres={act.genreTags} />}
+          <ActHeader act={act} />
+          {act.genreTags.length > 0 && <ActGenres genres={act.genreTags} />}
           <UpcomingGigs gigs={act.upcoming_gigs} />
           <ActLinks act={act} />
         </>

@@ -6,7 +6,6 @@ import Announcements from "./Announcements";
 import Chrome from "./Chrome";
 import BottomSheet from "./BottomSheet";
 import FilterDrawer from "./FilterDrawer";
-import BackLink from "./BackLink";
 
 const useRouteKind = () => {
   const matches = useMatches();
@@ -62,16 +61,7 @@ export default function Explorer() {
             <Outlet context={{ listMaximised: snap === "full" }} />
           </BottomSheet>
         ) : (
-          <div
-            className={`panel ${routeKind === "singleAct" ? "is-light-content" : ""}`}
-          >
-            {/* act pages have not been redesigned, so they need a back control
-                of their own rather than the one a gig page draws */}
-            {routeKind === "singleAct" && (
-              <div className="sticky top-0 z-10 border-b border-gray-200 bg-white">
-                <BackLink className="text-gray-900" />
-              </div>
-            )}
+          <div className="panel">
             <Outlet context={{ listMaximised: true }} />
           </div>
         )}

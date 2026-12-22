@@ -77,17 +77,6 @@
   }
 }
 
-a.internal-link {
-  @apply text-indigo-700 underline;
-}
-a.external-link {
-  @apply text-indigo-700 hover:underline inline-flex items-baseline;
-
-  svg {
-    @apply size-4 self-center ms-1;
-  }
-}
-
 .tag {
   @apply bg-lmlpink-950
   text-white
@@ -184,11 +173,6 @@ a.external-link {
   .panel {
     @apply absolute inset-0 z-20 overflow-y-auto overscroll-contain;
   }
-  /* act pages have not been redesigned yet, so they keep their light styling
-     inside the dark shell rather than rendering dark text on a dark ground */
-  .panel.is-light-content {
-    @apply bg-white text-gray-900;
-  }
 
   /* -------------------------------------------------------------------------
      Tablet and up, the sheet stops being a sheet. A phone has room for one
@@ -263,16 +247,6 @@ a.external-link {
   inline-block
   px-2
   py-1;
-}
-
-/*  migrations from tw-styled comps */
-.ticket-status {
-  @apply text-xs
-font-medium
-rounded-full
-bg-red-200
-p-2
-m-2;
 }
 
 /** grid layout for announcements modal */
